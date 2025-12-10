@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPluse: Mood-Based Ambient Preset Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AuraPluse</h1>
+            <p class="subtitle">Mood-Based Ambient Preset Generator</p>
+        </header>
+
+        <main>
+            <!-- Mood selection card -->
+            <section class="card">
+                <h2>Choose your mood</h2>
+                <form id="moodForm">
+                    <label for="moodSelect">Select a mood:</label>
+                    <select id="moodSelect">
+                        <option value="Calm">Calm</option>
+                        <option value="Stormy">Stormy</option>
+                        <option value="Cosmic">Cosmic</option>
+                        <option value="Forest">Forest</option>
+                        <option value="Retro">Retro</option>
+                        <option value="Focus" selected>Focus</option>
+                    </select>
+
+                    <p id="moodLabel" class="mood-label">Current mood: Focus</p>
+
+                    <div class="button-row">
+                        <button type="button" id="generateBtn">Generate Preset</button>
+                        <button type="button" id="clearHistoryBtn" class="secondary">Clear History</button>
+                        <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
+                    </div>
+                </form>
+
+                <p id="statusMessage" class="status-message"></p>
+            </section>
+
+            <!-- Output card -->
+            <section class="card">
+                <h2>Current Preset</h2>
+                <div class="preset-grid">
+                    <div class="preset-block">
+                        <h3>Preset Info</h3>
+                        <p id="presetName" class="preset-text">No preset generated yet.</p>
+                        <p id="presetSettings" class="preset-text"></p>
+                    </div>
+                    <div class="preset-block">
+                        <h3>Nature Fact</h3>
+                        <p id="natureFact" class="preset-text">
+                            Generate a preset to see a nature-related fact.
+                        </p>
+                    </div>
+                    <div class="preset-block">
+                        <h3>Quote</h3>
+                        <p id="quoteText" class="preset-text">
+                            Generate a preset to see a random quote.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History -->
+            <section class="card">
+                <h2>Preset History</h2>
+                <ul id="historyList" class="history-list">
+                    <li class="history-empty">No presets yet. Generate one to get started.</li>
+                </ul>
+            </section>
+
+            <!-- Export JSON -->
+            <section class="card">
+                <h2>Exported JSON</h2>
+                <p class="export-info">Click "Export JSON" to view saved preset data.</p>
+                <textarea id="exportArea" rows="8" readonly></textarea>
+            </section>
+        </main>
+
+        <footer>
+            <p> &copy; 2025  Author: Achchuthan.  All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
